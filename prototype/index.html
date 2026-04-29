@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Orchestration Studio Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">Prototype</p>
+          <h1>Music Orchestration Studio</h1>
+          <p class="sidebar-copy">
+            A clickable concept for main bench work, parallel rooms, and controlled promotion into a canonical song state.
+          </p>
+        </div>
+
+        <nav class="view-nav" aria-label="Views">
+          <button class="nav-button is-active" data-view="bench">Main Bench</button>
+          <button class="nav-button" data-view="room">Room Detail</button>
+          <button class="nav-button" data-view="review">Review Queue</button>
+          <button class="nav-button" data-view="intake">Seed Intake</button>
+          <button class="nav-button" data-view="progression">Progression</button>
+          <button class="nav-button" data-view="map">Session Map</button>
+        </nav>
+
+        <section class="rail-section">
+          <div class="rail-heading">
+            <p class="eyebrow">Active Rooms</p>
+            <span>3 live</span>
+          </div>
+          <div id="roomRail" class="room-rail"></div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Session</p>
+            <h2 id="sessionTitle">Glass Alley, 128 BPM</h2>
+          </div>
+          <div class="topbar-meta">
+            <div>
+              <span class="meta-label">Intent</span>
+              <strong id="sessionIntent">Dark sample-led club record with a human hook</strong>
+            </div>
+            <div>
+              <span class="meta-label">Canonical State</span>
+              <strong id="canonicalSummary">Tense late-night build with vocal restraint</strong>
+            </div>
+          </div>
+        </header>
+
+        <section id="benchView" class="view-panel is-visible"></section>
+        <section id="roomView" class="view-panel"></section>
+        <section id="reviewView" class="view-panel"></section>
+        <section id="intakeView" class="view-panel"></section>
+        <section id="progressionView" class="view-panel"></section>
+        <section id="mapView" class="view-panel"></section>
+      </main>
+
+      <aside class="context-panel">
+        <section class="context-card">
+          <p class="eyebrow">Session Memory</p>
+          <ul id="memoryList" class="memory-list"></ul>
+        </section>
+
+        <section class="context-card impact-card">
+          <p class="eyebrow">Promotion Impact</p>
+          <div id="impactPanel"></div>
+        </section>
+
+        <section class="context-card">
+          <p class="eyebrow">Decision History</p>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </aside>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

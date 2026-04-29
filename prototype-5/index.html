@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOS — Studio v5</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+
+    <div class="studio">
+
+      <header class="studio-header">
+        <div class="header-session">
+          <span class="header-label">Session</span>
+          <h1 id="sessionTitle">Glass Alley, 128 BPM</h1>
+        </div>
+        <div class="header-intent">
+          <span class="header-label">Intent</span>
+          <p id="sessionIntent" class="intent-editable" title="Click to edit"></p>
+        </div>
+        <div class="header-actions">
+          <button class="header-btn" id="openMemory">Session memory</button>
+          <button class="header-btn accent" id="openSpawn">+ Open room</button>
+        </div>
+      </header>
+
+      <div id="notification" class="notification hidden">
+        <div class="notif-dot"></div>
+        <span id="notifText"></span>
+        <span id="notifBadge" class="notif-badge hidden"></span>
+        <button id="notifGo" class="notif-go"></button>
+        <button id="notifClose" class="notif-close">✕</button>
+      </div>
+
+      <div class="studio-body">
+        <aside class="canonical-pane" id="canonicalPane"></aside>
+        <main class="active-pane" id="activePane"></main>
+      </div>
+
+      <footer class="room-strip">
+        <div id="roomStrip" class="room-strip-inner"></div>
+        <button class="room-strip-add" id="spawnFromStrip">+ New room</button>
+      </footer>
+
+    </div>
+
+    <!-- SPAWN OVERLAY -->
+    <div id="spawnOverlay" class="overlay hidden">
+      <div class="overlay-panel">
+        <div class="overlay-header">
+          <div>
+            <p class="label">Open a room</p>
+            <h2>What do you want to investigate?</h2>
+          </div>
+          <button class="icon-btn" id="closeSpawn">✕</button>
+        </div>
+        <form id="spawnForm" class="spawn-form">
+          <div class="field">
+            <label for="roomType">Type</label>
+            <select id="roomType">
+              <option value="Direction">Direction — Where should this track go?</option>
+              <option value="Contrast">Contrast — What is the less obvious move?</option>
+              <option value="Arrangement">Arrangement — How should this develop structurally?</option>
+              <option value="Lyrics">Lyrics — What lyrical angle belongs here?</option>
+              <option value="Sound Palette">Sound Palette — What sonic world fits?</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="roomSection">Target section</label>
+            <select id="roomSection"></select>
+          </div>
+          <div id="chainContextRow" class="field hidden">
+            <label>Chained from</label>
+            <p id="chainContextLabel" class="chain-context-display"></p>
+          </div>
+          <div class="field">
+            <label for="roomObjective">What specifically do you want to find out?</label>
+            <textarea id="roomObjective" placeholder="e.g. Find a contrast move for the pre-drop that resets listener attention without killing the tension…"></textarea>
+          </div>
+          <button class="btn-primary" type="submit">Open room</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MEMORY OVERLAY -->
+    <div id="memoryOverlay" class="overlay hidden">
+      <div class="overlay-panel">
+        <div class="overlay-header">
+          <div>
+            <p class="label">Session memory</p>
+            <h2>Locked creative decisions</h2>
+          </div>
+          <button class="icon-btn" id="closeMemory">✕</button>
+        </div>
+        <ul id="memoryListOverlay" class="memory-list"></ul>
+        <div id="decisionLogOverlay" class="decision-log"></div>
+      </div>
+    </div>
+
+    <!-- INTENT EDIT OVERLAY -->
+    <div id="intentOverlay" class="overlay hidden">
+      <div class="overlay-panel" style="max-width:440px">
+        <div class="overlay-header">
+          <div>
+            <p class="label">Session intent</p>
+            <h2>Update the creative brief</h2>
+          </div>
+          <button class="icon-btn" id="closeIntent">✕</button>
+        </div>
+        <p class="intent-overlay-note">Changing the intent is a significant action. All future rooms will use this as their creative anchor.</p>
+        <div class="field">
+          <label for="intentInput">Intent</label>
+          <textarea id="intentInput" style="min-height:72px;resize:vertical"></textarea>
+        </div>
+        <div class="intent-overlay-actions">
+          <button class="btn-primary" id="saveIntent">Update intent</button>
+          <button class="btn-secondary" id="cancelIntent">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

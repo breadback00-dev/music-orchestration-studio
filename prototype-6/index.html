@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Orchestration Studio — Prototype 6</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">Prototype 6</p>
+          <h1>Canonical Song Development Workspace</h1>
+        </div>
+        <div class="session-meta">
+          <div>
+            <span class="meta-label">Session</span>
+            <strong id="sessionTitle">Glass Alley, 128 BPM</strong>
+          </div>
+          <div>
+            <span class="meta-label">Intent</span>
+            <strong id="sessionIntent">Dark sample-led club record with a human hook</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-btn" id="toggleMemory">Memory</button>
+          <button class="primary-btn" id="openComposer">Compose Intervention</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">Canonical Direction</p>
+            <h2 id="directionStatement">Delay the vocal payoff. Let the hook appear in fragments.</h2>
+            <p id="directionLane" class="hero-lane">Restrained vocal drama with delayed emotional release.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="meta-label">Committed Sections</span>
+              <strong id="committedCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="meta-label">Open Gaps</span>
+              <strong id="gapCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="meta-label">Active Interventions</span>
+              <strong id="interventionCount">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="progression-stage">
+          <div class="stage-header">
+            <div>
+              <p class="eyebrow">Canonical Progression</p>
+              <h3>The Song Is The Primary Surface</h3>
+            </div>
+            <p class="stage-copy">
+              Sections are the working objects. Interventions attach to sections and proposals become canonical only when promoted.
+            </p>
+          </div>
+          <div id="progressionGrid" class="progression-grid"></div>
+        </section>
+
+        <section class="detail-stage">
+          <aside class="section-panel" id="sectionPanel"></aside>
+          <section class="proposal-panel" id="proposalPanel"></section>
+        </section>
+      </main>
+    </div>
+
+    <div id="memoryDrawer" class="drawer hidden">
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <p class="eyebrow">Session Memory</p>
+            <h3>Locked Creative Rules</h3>
+          </div>
+          <button class="icon-btn" id="closeMemory">×</button>
+        </div>
+        <ul id="memoryList" class="memory-list"></ul>
+        <div class="history-block">
+          <p class="eyebrow">Decision History</p>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="composerOverlay" class="overlay hidden">
+      <div class="overlay-panel">
+        <div class="drawer-header">
+          <div>
+            <p class="eyebrow">Compose Intervention</p>
+            <h3>Open A Targeted Musical Investigation</h3>
+          </div>
+          <button class="icon-btn" id="closeComposer">×</button>
+        </div>
+        <form id="composerForm" class="composer-form">
+          <div class="field">
+            <label for="composerSection">Section</label>
+            <select id="composerSection" name="section"></select>
+          </div>
+          <div class="field">
+            <label for="composerType">Intervention type</label>
+            <select id="composerType" name="type">
+              <option value="Contrast">Contrast</option>
+              <option value="Arrangement">Arrangement</option>
+              <option value="Direction">Direction</option>
+              <option value="Lyrics">Lyrics</option>
+              <option value="Sound Palette">Sound Palette</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="composerObjective">Objective</label>
+            <textarea id="composerObjective" name="objective" placeholder="Describe the exact musical question this section needs answered."></textarea>
+          </div>
+          <button class="primary-btn" type="submit">Create Intervention</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

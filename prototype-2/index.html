@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOS — Prototype 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">Prototype 2</p>
+          <h1>MOS</h1>
+          <p class="sidebar-copy">Direct the session. Own the song.</p>
+        </div>
+
+        <nav class="view-nav" aria-label="Views">
+          <button class="nav-button is-active" data-view="bench">Main Bench</button>
+          <button class="nav-button" data-view="room">Room Detail</button>
+          <button class="nav-button" data-view="review">Review Queue</button>
+        </nav>
+
+        <section class="rail-section">
+          <div class="rail-heading">
+            <p class="eyebrow">Active Rooms</p>
+            <button class="new-room-btn" id="openSpawn">+ New</button>
+          </div>
+          <div id="roomRail" class="room-rail"></div>
+        </section>
+      </aside>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="workspace">
+
+        <!-- Notification bar -->
+        <div id="notification" class="notification hidden">
+          <span id="notificationText"></span>
+          <button id="notificationAction" class="notification-action"></button>
+          <button id="notificationDismiss" class="notification-dismiss">✕</button>
+        </div>
+
+        <!-- Topbar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <p class="eyebrow">Session</p>
+            <h2 id="sessionTitle">Glass Alley, 128 BPM</h2>
+          </div>
+          <div class="topbar-right">
+            <div class="topbar-meta-item">
+              <span class="meta-label">Intent</span>
+              <strong id="sessionIntent">Dark sample-led club record with a human hook</strong>
+            </div>
+            <div class="topbar-meta-item">
+              <span class="meta-label">Canonical Direction</span>
+              <strong id="canonicalSummary">Delay the vocal payoff. Let the hook appear in fragments.</strong>
+            </div>
+          </div>
+        </header>
+
+        <!-- Views -->
+        <section id="benchView" class="view-panel is-visible"></section>
+        <section id="roomView" class="view-panel"></section>
+        <section id="reviewView" class="view-panel"></section>
+
+      </main>
+
+      <!-- CONTEXT PANEL -->
+      <aside class="context-panel">
+        <section class="context-card">
+          <p class="eyebrow">Session Memory</p>
+          <ul id="memoryList" class="memory-list"></ul>
+        </section>
+        <section class="context-card">
+          <p class="eyebrow">Decision Log</p>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </aside>
+
+    </div>
+
+    <!-- SPAWN OVERLAY -->
+    <div id="spawnOverlay" class="spawn-overlay hidden" role="dialog" aria-modal="true">
+      <div class="spawn-panel">
+        <div class="spawn-header">
+          <div>
+            <p class="eyebrow">Open a Room</p>
+            <h3>What do you want to investigate?</h3>
+          </div>
+          <button class="close-btn" id="closeSpawn" aria-label="Close">✕</button>
+        </div>
+        <form id="spawnForm" class="spawn-form">
+          <div class="field">
+            <label for="roomType">Type of investigation</label>
+            <select id="roomType" name="roomType">
+              <option value="Direction">Direction — Where should this track go?</option>
+              <option value="Contrast">Contrast — What is the less obvious move?</option>
+              <option value="Arrangement">Arrangement — How should this develop structurally?</option>
+              <option value="Lyrics">Lyrics — What lyrical angle belongs here?</option>
+              <option value="Sound Palette">Sound Palette — What sonic world fits around this?</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="roomObjective">What specifically do you want to find out?</label>
+            <textarea
+              id="roomObjective"
+              name="objective"
+              placeholder="e.g. Find a contrast move for the pre-drop that resets listener attention without killing the tension that has been built..."
+            ></textarea>
+          </div>
+          <button class="cta-button" type="submit">Open Room</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
